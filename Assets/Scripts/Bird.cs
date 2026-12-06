@@ -9,6 +9,7 @@ public class Bird : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _scoreText;
     [SerializeField] private GameObject _checkScore;
     [SerializeField] private GameObject GamemanagerFB;
+    [SerializeField] private GameObject audioManager;
     private Rigidbody2D rb;
 
     private void Awake()
@@ -28,8 +29,10 @@ public class Bird : MonoBehaviour
     {
         if(other.CompareTag("ScoreCheck"))
         {
+            Debug.Log("Chạy rồi dm");
             _score++;
             _scoreText.text = _score.ToString();
+            audioManager.GetComponent<AudioManager>().PlayPointSfx();
         }
     }
     private void OnCollisionEnter2D(Collision2D other)

@@ -7,12 +7,14 @@ public class GamemanagerFB : MonoBehaviour
     [SerializeField] private GameObject pipespawn;
     [SerializeField] private GameObject _gameStart;
     [SerializeField] private GameObject _scoreText;
+    private Animator checkDie;
     void Awake()
     {
         _gameOver.SetActive(false);
         pipespawn.SetActive(false);
         _gameStart.SetActive(true);
         _scoreText.SetActive(false);
+        checkDie = player.GetComponent<Animator>();
         player.GetComponent<Rigidbody2D>().simulated = false;
     }    
     bool hasGameStarted = false;
@@ -30,11 +32,14 @@ public class GamemanagerFB : MonoBehaviour
     public void GameOver()
     {
         _gameOver.SetActive(true);
-        Time.timeScale = 0;
+        checkDie.SetBool("isDie", true);
+        Time.timeScale = 0f;
+        player.GetComponent<Rigidbody2D>().simulated = false;
     }
     public void RestartGame()
     {
-        Time.timeScale = 1;
+        checkDie.SetBool("isDie", false);
+        Time.timeScale = 1f;
         SceneManager.LoadScene("FlappyBird");
     }
 }
